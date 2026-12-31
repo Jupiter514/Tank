@@ -1,0 +1,16 @@
+# Visual Studio / IIS Express
+.vs/
+Bin/
+bin/
+obj/
+packages/
+PrecompiledWeb/
+*.user
+*.suo
+*.vsidx
+
+# Local logs and editor / OS files
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

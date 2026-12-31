@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>铁流 · 中国装甲车辆图谱</title>
+  <meta name="description" content="铁流：一部可以滚动阅读的中国装甲车辆图谱。从轻型坦克到轮式突击炮，六条谱系、五十四型战车，沿着时间轴看中国装甲力量如何一路向前。">
+  <meta property="og:title" content="铁流 · 中国装甲车辆图谱">
+  <meta property="og:description" content="六条谱系、五十四型战车。沿着时间轴，看中国装甲力量一路向前。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="docs/preview-home.jpg">
+  <meta name="theme-color" content="#0a1511">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261231-3">
+  <link rel="stylesheet" href="assets/css/home.css?v=20261231-3">
+  <link rel="stylesheet" href="assets/css/game.css?v=20261231-3">
+<link rel="stylesheet" href="assets/css/v2.css?v=20261231-3">
+<link rel="stylesheet" href="assets/css/motion.css?v=20261231-3">
+<link rel="stylesheet" href="assets/css/bgm.css?v=20261231-3">
+  <script>document.documentElement.classList.add('is-booting', 'js');</script>
+  <script>try{if(sessionStorage.getItem('tieliu:nav')==='1'){document.documentElement.classList.add('is-arriving');window.setTimeout(function(){document.documentElement.classList.remove('is-arriving')},2400);}}catch(e){}</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- Boot loader -->
+  <div class="boot" id="boot" role="status" aria-label="正在进入铁流">
+    <div class="boot__inner">
+      <div class="boot__brand">
+        <img src="assets/img/logo-mark.svg" width="58" height="58" alt="">
+        <div>
+          <p class="boot__kicker">中国装甲车辆图谱</p>
+          <p class="boot__title">铁流</p>
+        </div>
+      </div>
+      <div class="boot__track" aria-hidden="true">
+        <div class="boot__tank" id="bootTank">
+          <svg viewBox="0 0 120 48">
+            <g fill="#f1ead9">
+              <path d="M8 31h94l10 5c1.5 1 1.6 3.3.2 4.5-1 .8-2.6 1.2-5.1 1.2H18c-3.5 0-6-1.5-7.2-4.2L8 35z"/>
+              <path d="M27 30c.5-9 6-14 17-14h23c9 0 16 4 20 11l4 5H23z"/>
+              <path d="M69 21 108 13l1.4 3.8L71 27z"/>
+              <path d="M47 13V6h7v8z"/>
+            </g>
+            <g fill="#09110e">
+              <circle cx="21" cy="35" r="4.2"/><circle cx="35" cy="35" r="4.2"/><circle cx="49" cy="35" r="4.2"/><circle cx="63" cy="35" r="4.2"/><circle cx="77" cy="35" r="4.2"/><circle cx="91" cy="35" r="4.2"/>
+            </g>
+            <circle cx="39" cy="24" r="1.8" fill="#d4412b"/>
+            <path d="m57 23 1 2.8 3 .1-2.4 1.8.8 2.9-2.4-1.8-2.4 1.8.8-2.9-2.4-1.8 3-.1z" fill="#d4412b"/>
+          </svg>
+        </div>
+        <div class="boot__rail"><span class="boot__fill" id="bootFill"></span></div>
+      </div>
+      <div class="boot__meta">
+        <span class="boot__label" id="bootLabel">校准火控 · 装载图谱</span>
+        <span class="boot__count"><b id="bootNum">000</b><span>/ 100</span></span>
+      </div>
+    </div>
+    <button class="boot__skip" id="bootSkip" type="button">跳过 <span aria-hidden="true">ESC</span></button>
+    <span class="boot__corner">1950 — TODAY<br>TIELIU ARCHIVE / ISSUE 02</span>
+    <span class="boot__corner boot__corner--right">SIX LINEAGES<br>54 ARMOURED VEHICLES</span>
+  </div>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <img class="hero__scene" src="assets/img/hero-scene.svg" alt="" fetchpriority="high">
+      </div>
+      <div class="hero__atmos" aria-hidden="true"></div>
+
+      <div class="hero__mast">
+        <p class="hero__eyebrow">
+          <span class="hero__eyebrow-cn">中国装甲车辆图谱</span>
+          <i aria-hidden="true"></i>
+          <span>CHINA · ARMOURED ARCHIVE</span>
+          <em>1950 — TODAY</em>
+        </p>
+        <h1 class="hero__title" id="hero-title"><span>钢</span><span>铁</span><span>洪</span><span>流</span></h1>
+        <p class="hero__lede">从第一代重型坦克驶过长安街，到今天的钢铁方阵。</p>
+      </div>
+
+      <span class="hero__meta" aria-hidden="true">SIX LINEAGES · FIFTY-FOUR MACHINES · ISSUE 02</span>
+
+      <div class="hero__roster" id="heroRoster" aria-label="六类装甲车辆，点击查看各自的发展谱系"></div>
+
+      <div class="hero__foot">
+        <span>ISSUE 02 · 六条谱系</span>
+        <a class="hero__scroll" href="#gunnery">
+          <span>滚动探索</span>
+          <svg viewBox="0 0 12 19" aria-hidden="true"><rect x="1" y="1" width="10" height="17" rx="5"/><path d="M6 5v4M4 11l2 2 2-2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <span>SIX LINEAGES · 54 VEHICLES</span>
+      </div>
+    </section>
+
+    <!-- Outpost defence mini-game -->
+    <section class="gunnery" id="gunnery" aria-labelledby="gunnery-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">
+              <span class="section-label__no">02</span>
+              <span class="section-label__cn">互动推演</span>
+              <span class="section-label__line"></span>
+              <span>Outpost Defence</span>
+            </p>
+            <h2 class="section-head__title" id="gunnery-title">装甲前哨</h2>
+          </div>
+          <p class="section-head__desc">
+            三波装甲突击，三格阵地耐久。认准车体上的金色菱形弱点：穿甲弹打弱点是双倍伤害，高爆弹能覆盖扎堆的集群。<br>
+            <span class="hint-desktop">鼠标瞄准 · 点击或 <span class="kbd">Space</span> 开火 · <span class="kbd">1</span>/<span class="kbd">2</span> 切换弹种 · <span class="kbd">Q</span> 呼叫炮火。</span>
+            <span class="hint-touch">轻触战场即可在该位置开火；弹种与炮火支援按钮在战场面板中。</span>
+          </p>
+        </div>
+
+        <div class="battle reveal">
+          <aside class="battle__panel" aria-label="装甲前哨作战面板">
+            <span class="battle__eyebrow">FORWARD OUTPOST / 前哨 03</span>
+            <button class="battle__sound" id="soundToggle" type="button" aria-pressed="true">音效：开</button>
+            <h3>装甲前哨</h3>
+            <p class="battle__lead">三波装甲突击，守住阵地。<br>识别车体弱点，在两种弹种之间做出选择。</p>
+            <div class="battle__stats" aria-live="off">
+              <div class="battle-stat">
+                <span class="battle-stat__label">波次 / WAVE</span>
+                <strong class="battle-stat__value"><span id="waveVal">01</span><small>/ 03</small></strong>
+              </div>
+              <div class="battle-stat">
+                <span class="battle-stat__label">战果 / SCORE</span>
+                <strong class="battle-stat__value" id="scoreVal">0000</strong>
+              </div>
+              <div class="battle-stat">
+                <span class="battle-stat__label">连击 / COMBO</span>
+                <strong class="battle-stat__value" id="comboVal">×1.0</strong>
+              </div>
+              <div class="battle-stat">
+                <span class="battle-stat__label">阵地 / BASE</span>
+                <strong class="battle-stat__value battle-stat__value--pips" id="integrityVal" aria-label="阵地耐久 3">◆◆◆</strong>
+              </div>
+            </div>
+            <div class="battle__shells" role="group" aria-label="选择弹种">
+              <button class="shell-tab is-active" id="shellAP" type="button" aria-pressed="true">
+                <span class="shell-tab__key">1</span>
+                <span class="shell-tab__body"><strong>穿甲弹</strong><small>APFSDS · 弱点双倍</small></span>
+                <i class="shell-tab__dot" aria-hidden="true"></i>
+              </button>
+              <button class="shell-tab" id="shellHE" type="button" aria-pressed="false">
+                <span class="shell-tab__key">2</span>
+                <span class="shell-tab__body"><strong>高爆弹</strong><small>HE · 范围杀伤</small></span>
+                <i class="shell-tab__dot" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="battle__support-row">
+              <button class="battle__support" id="supportBtn" type="button">
+                <span>火力支援 <span class="kbd">Q</span></span>
+                <span class="battle__charges" id="supportPips" aria-hidden="true"><i></i><i></i></span>
+              </button>
+              <span class="battle__support-note" id="supportNote">炮火准备</span>
+            </div>
+            <p class="battle__best"><span>最佳战果 / BEST</span><b id="bestVal">—</b></p>
+            <button class="battle__start" id="rangeStart" type="button">
+              <span>开始阻击</span>
+              <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </button>
+            <p class="battle__tip" id="rangeTip">点击战场任意位置或按 Enter 开始</p>
+          </aside>
+
+          <div class="battle__stage" id="rangeStage" tabindex="0" role="group" aria-label="装甲前哨：点击战场或按 Enter 开始；鼠标或方向键瞄准，点击或空格开火，1、2 切换弹种，Q 呼叫炮火支援，P 暂停">
+            <canvas id="rangeCanvas" aria-hidden="true"></canvas>
+            <span class="battle__corner battle__corner--tl" aria-hidden="true"></span>
+            <span class="battle__corner battle__corner--tr" aria-hidden="true"></span>
+            <span class="battle__corner battle__corner--bl" aria-hidden="true"></span>
+            <span class="battle__corner battle__corner--br" aria-hidden="true"></span>
+            <span class="battle__readout battle__readout--tl" aria-hidden="true">OUTPOST 03 · SECTOR K-17</span>
+            <span class="battle__readout battle__readout--tr" id="hudTargets" aria-hidden="true">TARGETS 00 · WAVE 01</span>
+            <span class="battle__readout battle__readout--bl" aria-hidden="true"><b>LIVE</b> · DEFENCE LINE 03</span>
+            <span class="battle__readout battle__readout--br" id="hudShell" aria-hidden="true">APFSDS · READY</span>
+
+            <div class="battle__intro" id="battleIntro">
+              <span class="battle__intro-kicker">MISSION BRIEF / 任务简报</span>
+              <h4>守住三号前哨</h4>
+              <p>敌军装甲纵队正沿公路推进。在它们越过阵地线前，逐一击毁。</p>
+              <ul class="battle__intro-list">
+                <li><span>01</span><strong>三波攻势</strong><small>轮式侦察车、主战坦克与重型突击炮</small></li>
+                <li><span>02</span><strong>弱点射击</strong><small>金色菱形标记 · 穿甲弹命中造成双倍伤害</small></li>
+                <li><span>03</span><strong>火力支援</strong><small><span class="kbd">Q</span> 呼叫覆盖轰炸 · 每局两次</small></li>
+              </ul>
+              <span class="battle__intro-cta">点击战场或左侧「开始阻击」进入战位</span>
+            </div>
+            <div class="battle__pause" id="battlePause" aria-hidden="true">
+              <span>HOLD POSITION</span>
+              <strong>战斗暂停</strong>
+              <small>按 <span class="kbd">P</span> 或点击画面继续</small>
+            </div>
+            <div class="battle__result" id="rangeResult" aria-live="polite">
+              <span class="battle__result-label" id="resultKicker">MISSION COMPLETE / 阻击成功</span>
+              <div class="battle__result-score"><span id="resultScore">0000</span><small>战果 / PTS</small></div>
+              <h4 id="resultTitle">防线固若金汤</h4>
+              <p id="resultDesc"></p>
+              <div class="battle__result-grid" id="resultGrid"></div>
+              <button class="btn" id="rangeAgain" type="button">
+                <span>再战一轮</span>
+                <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive -->
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">
+              <span class="section-label__no">03</span>
+              <span class="section-label__cn">装甲图鉴</span>
+              <span class="section-label__line"></span>
+              <span>Six Lineages</span>
+            </p>
+            <h2 class="section-head__title" id="archive-title">六条谱系</h2>
+          </div>
+          <p class="section-head__desc">选一条路线，沿着时间轴滚到底。每一型只写年份与名字，点开就是一页完整档案。</p>
+        </div>
+        <div class="archive__grid" id="archiveGrid"></div>
+        <div class="archive__foot reveal">
+          <span>年代取设计定型、列装或首次公开年份 · 每张卡片都是一条可横向滚动的时间轴</span>
+          <a href="about.html">资料口径与致谢 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container closing__inner reveal">
+        <div>
+          <p class="section-label">
+            <span class="section-label__no">04</span>
+            <span class="section-label__cn">继续向前</span>
+            <span class="section-label__line"></span>
+            <span>Keep Rolling</span>
+          </p>
+          <h2 class="closing__title" id="closing-title">从任意一段谱系开始，<br><em>把时间轴滚到底。</em></h2>
+        </div>
+        <div class="closing__side">
+          <p>六条时间轴，五十四型战车。每一型都可以停下来，读它的故事。</p>
+          <div class="closing__actions">
+            <a class="btn btn--cream" href="timeline.html?type=light">
+              <span>从轻型坦克开始</span>
+              <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#top"><span>回到顶部</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <noscript>
+    <div style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#d4412b;color:#fff;padding:12px 18px;text-align:center;font-size:14px">本网站需要启用 JavaScript 才能加载车辆数据与互动时间轴。</div>
+  </noscript>
+
+  <script src="assets/js/data.js?v=20261231-3" defer></script>
+  <script src="assets/js/data-extra.js?v=20261231-3" defer></script>
+  <script src="assets/js/ui.js?v=20261231-3" defer></script>
+  <script src="assets/js/gunnery.js?v=20261231-3" defer></script>
+<script src="assets/js/home.js?v=20261231-3" defer></script>
+<script src="assets/js/motion.js?v=20261231-3" defer></script>
+<script src="assets/js/bgm.js?v=20261231-3" defer></script>
+</body>
+</html>
