@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="铁流标志">
+  <defs>
+    <radialGradient id="disc" cx=".36" cy=".24" r=".95"><stop offset="0" stop-color="#2b4636"/><stop offset=".54" stop-color="#183126"/><stop offset="1" stop-color="#08140e"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e5bc"/><stop offset=".5" stop-color="#caa66f"/><stop offset="1" stop-color="#927148"/></linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef7655"/><stop offset=".55" stop-color="#c94630"/><stop offset="1" stop-color="#8d2d22"/></linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d9"/><stop offset="1" stop-color="#cfb38a"/></linearGradient>
+    <clipPath id="discClip"><circle cx="32" cy="32" r="24.9"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="30.15" fill="none" stroke="url(#ring)" stroke-width="1.55"/>
+  <circle cx="32" cy="32" r="27.35" fill="none" stroke="#d8b77f" stroke-width=".72" opacity=".6" stroke-dasharray=".55 3.3" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="25" fill="url(#disc)"/>
+  
+  <g clip-path="url(#discClip)">
+    <path d="M9.6 48.4C20.8 55.8 43.6 54.2 57.5 42.3" fill="none" stroke="url(#flow)" stroke-width="3.05" stroke-linecap="round" opacity=".95"/>
+    <path d="M11.5 51.7C23.8 57.2 42 55.1 54.9 46.5" fill="none" stroke="#efd2a0" stroke-width=".65" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="32.6" cy="46.7" rx="17.6" ry="2.15" fill="#030906" opacity=".5"/>
+    <path d="M17.5 42.2h31.4c1.55 0 2.6 1 2.2 2.55l-.2 1.1c-.2 1.05-1.1 1.75-2.25 1.75H17.8c-1.25 0-2.2-.8-2.35-1.95l-.3-1.25c-.15-1.1.55-2.2 2.35-2.2Z" fill="#08120d"/>
+    <g fill="#d5b37b">
+      <circle cx="19.7" cy="44.8" r="1.72"/><circle cx="25.1" cy="44.86" r="1.72"/><circle cx="30.5" cy="44.9" r="1.72"/><circle cx="35.9" cy="44.9" r="1.72"/><circle cx="41.3" cy="44.86" r="1.72"/><circle cx="46.7" cy="44.8" r="1.72"/>
+    </g>
+    <g fill="#14261c">
+      <circle cx="19.7" cy="44.8" r=".62"/><circle cx="25.1" cy="44.86" r=".62"/><circle cx="30.5" cy="44.9" r=".62"/><circle cx="35.9" cy="44.9" r=".62"/><circle cx="41.3" cy="44.86" r=".62"/><circle cx="46.7" cy="44.8" r=".62"/>
+    </g>
+    <path d="M13.4 40.5 18.4 36.2h26.7l5.4 3.3.8 3.1-29.6.3-7.1-.3Z" fill="url(#ivory)"/>
+    <path d="M14.1 40.4 18.6 36.7h7.9l-4.3 3.8Z" fill="#fff5df" opacity=".5"/>
+    <path d="M22.2 40.25h28.2l.9 2.55-29.2.35Z" fill="#bfa273" opacity=".62"/>
+    <path d="M22.2 42.35h29.1" stroke="#102017" stroke-width=".48" opacity=".6"/>
+    <g stroke="#6f5a3e" stroke-width=".36" opacity=".55">
+      <path d="M26.5 40.3v2.6M32.4 40.25v2.6M38.3 40.25v2.6M44.2 40.25v2.6"/>
+    </g>
+    <path d="M26.3 38.5 28 33.5l5.5-2.1 6.1.1 4.4 2.7-1.1 4.3Z" fill="url(#ivory)"/>
+    <path d="M27.8 33.6 33.4 31.5l6 .1 1.6 1.7-12.2 1.3Z" fill="#fff3dc" opacity=".55"/>
+    <path d="M28.4 33.4 9.1 31.05l-.3 1.7 19.5 3.55Z" fill="url(#ivory)"/>
+    <path d="M9.4 30.85 8.4 30.75l-.55 2.2 1 .2Z" fill="#c6a777"/>
+    <path d="M19.5 31.9 22.3 32.6l.55-2.1-2.8-.72Z" fill="#fff0d4"/>
+    <ellipse cx="29.1" cy="34.7" rx="3.2" ry="2.35" fill="#ddc196"/>
+    <circle cx="34.7" cy="31.72" r="1.55" fill="#1c3024" stroke="#d6b782" stroke-width=".45"/>
+    <circle cx="34.7" cy="31.72" r=".85" fill="#d5b27a"/>
+    <g fill="#ccb086">
+      <path d="M25.4 33.15 23.9 32.2l.55-.95 1.6.62Z"/><path d="M26.4 32.45 25 31.35l.65-.82 1.45.72Z"/>
+    </g>
+    <polygon points="39.80,33.05 40.34,34.46 41.84,34.54 40.67,35.48 41.06,36.94 39.80,36.12 38.54,36.94 38.93,35.48 37.76,34.54 39.26,34.46" fill="#d94b32"/>
+    <path d="M42.3 31.55 44.8 26.65" stroke="#e3c997" stroke-width=".48" stroke-linecap="round"/>
+    <circle cx="44.85" cy="26.6" r=".48" fill="#e3c997"/>
+    <polygon points="32.00,16.40 32.79,18.51 35.04,18.61 33.28,20.02 33.88,22.19 32.00,20.95 30.12,22.19 30.72,20.02 28.96,18.61 31.21,18.51" fill="#ecd4a6"/>
+    <path d="M25.3 24.1h13.4M27.5 21.6h8.9" stroke="#d3af78" stroke-width=".45" opacity=".52"/>
+  </g>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#cfad78" stroke-width=".9" opacity=".85"/>
+</svg>

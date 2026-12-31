@@ -1,0 +1,448 @@
+/* ==========================================================================
+   铁流 · 环境动效与阅读节奏（第四轮）
+   Loaded after v2.css on every page. All ambient layers are pointer-events:none;
+   base.css's prefers-reduced-motion rule collapses every animation/transition,
+   and motion.js skips the canvas / reveal classes for reduced-motion users.
+   ========================================================================== */
+
+/* ---- Ambient light, floating dust and pointer aura ------------------------ */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .86;
+}
+.ambient__glow {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.ambient__glow--a {
+  width: min(92vw, 1260px);
+  aspect-ratio: 1;
+  top: -44%;
+  right: -27%;
+  background: radial-gradient(circle, rgba(224, 157, 96, .115) 0%, rgba(200, 121, 73, .045) 34%, transparent 68%);
+  animation: ambientGlowA 29s ease-in-out infinite alternate;
+}
+.ambient__glow--b {
+  width: min(84vw, 1100px);
+  aspect-ratio: 1;
+  bottom: -56%;
+  left: -29%;
+  background: radial-gradient(circle, rgba(88, 132, 105, .14) 0%, rgba(56, 88, 68, .05) 38%, transparent 70%);
+  animation: ambientGlowB 35s ease-in-out infinite alternate;
+}
+.ambient__dust { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .86; }
+.ambient__aura {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(238, 197, 136, .09) 0%, rgba(213, 121, 76, .036) 38%, transparent 68%);
+  opacity: 0;
+  transition: opacity .55s ease;
+  will-change: transform;
+  pointer-events: none;
+}
+.ambient.has-pointer .ambient__aura { opacity: 1; }
+@keyframes ambientGlowA {
+  from { transform: translate3d(-3%, -2%, 0) scale(.96); opacity: .55; }
+  to { transform: translate3d(3%, 2%, 0) scale(1.05); opacity: 1; }
+}
+@keyframes ambientGlowB {
+  from { transform: translate3d(2%, 2%, 0) scale(1.03); opacity: .6; }
+  to { transform: translate3d(-2%, -3%, 0) scale(.96); opacity: 1; }
+}
+
+/* ---- Top reading-progress hairline --------------------------------------- */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 130;
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.read-progress.is-active { opacity: 1; }
+.read-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #d8b475 0%, #e68e59 42%, #e85235 78%, #f6e8cc 100%);
+  box-shadow: 0 0 12px rgba(232, 134, 86, .55);
+}
+
+/* ---- Scroll-triggered entrance for the article pages ---------------------- */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .9s var(--ease) var(--mr-delay, 0ms), transform .95s var(--ease-out) var(--mr-delay, 0ms);
+}
+.motion-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---- Shared finishing motion --------------------------------------------- */
+.section-label__line { transform-origin: left center; animation: labelLine 5.6s ease-in-out infinite; }
+@keyframes labelLine {
+  0%, 100% { transform: scaleX(.62); opacity: .32; }
+  50% { transform: scaleX(1); opacity: .9; }
+}
+.brand__mark {
+  transform-origin: 50% 55%;
+  transition: transform .5s var(--ease-out), filter .35s ease;
+}
+.brand:hover .brand__mark {
+  transform: rotate(-5deg) scale(1.045);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(220, 175, 109, .24));
+}
+
+/* ---- Home hero: breathing sky, title sweep, floating vehicle bays --------- */
+.hero__scene { animation: heroBreath 30s ease-in-out infinite alternate; transform-origin: 50% 58%; }
+@keyframes heroBreath {
+  from { transform: scale(1.012) translate3d(-.25%, 0, 0); }
+  to { transform: scale(1.052) translate3d(.35%, -.3%, 0); }
+}
+.hero__title { position: relative; }
+.hero__title::after {
+  content: "";
+  position: absolute;
+  inset: -8% 0;
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 242, 216, .1) 48%, rgba(255, 250, 235, .24) 50%, rgba(255, 242, 216, .1) 52%, transparent 62%);
+  transform: translateX(-120%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: titleSweep 10.5s cubic-bezier(.45, 0, .25, 1) infinite;
+}
+@keyframes titleSweep {
+  0%, 58% { transform: translateX(-120%); }
+  86%, 100% { transform: translateX(120%); }
+}
+.unit__mark { animation: unitMark 5.6s ease-in-out infinite; }
+@keyframes unitMark {
+  0%, 100% { transform: scale(1); opacity: .86; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@media (min-width: 961px) and (hover: hover) {
+  .unit__vehicle {
+    animation: unitFloat 6.8s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -1.15s);
+  }
+  .unit:hover .unit__vehicle { animation-play-state: paused; }
+  @keyframes unitFloat {
+    from { transform: translate3d(0, 2px, 0); }
+    to { transform: translate3d(0, -3px, 0); }
+  }
+}
+
+/* ---- Archive cards: running accent, sheen on engage ---------------------- */
+.archive-card::before {
+  background: linear-gradient(90deg, var(--accent) 0%, #f8ebd0 48%, var(--accent) 100%);
+  background-size: 220% 100%;
+  animation: accentFlow 8s linear infinite;
+}
+@keyframes accentFlow {
+  from { background-position: 0 0; }
+  to { background-position: -220% 0; }
+}
+.archive-card__link::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -26%;
+  width: 20%;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 229, .11), transparent);
+  transform: skewX(-17deg) translateX(-10%);
+  opacity: 0;
+  pointer-events: none;
+}
+.archive-card:hover .archive-card__link::after,
+.archive-card:focus-within .archive-card__link::after { animation: cardSheen 1.1s ease-out; }
+@keyframes cardSheen {
+  0% { transform: skewX(-17deg) translateX(-20%); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: skewX(-17deg) translateX(660%); opacity: 0; }
+}
+
+/* ---- Lineage page --------------------------------------------------------- */
+.tl-intro__ghost { animation: tlGhostFloat 16s ease-in-out infinite alternate; }
+@keyframes tlGhostFloat {
+  from { transform: translate3d(-1.2%, 0, 0); }
+  to { transform: translate3d(1.2%, -1.2%, 0); }
+}
+.tl-intro__visual::before { animation: tlRingPulse 5.8s ease-in-out infinite alternate; }
+@keyframes tlRingPulse {
+  from { transform: scale(.965); opacity: .64; }
+  to { transform: scale(1.025); opacity: 1; }
+}
+.tl-watermark { animation: tlWatermarkDrift 14s ease-in-out infinite alternate; }
+@keyframes tlWatermarkDrift {
+  from { transform: translate3d(-.8%, 0, 0); opacity: .82; }
+  to { transform: translate3d(.8%, -.8%, 0); opacity: 1; }
+}
+.tl-axis::after { animation: tlAxisGlow 4.8s ease-in-out infinite alternate; }
+@keyframes tlAxisGlow {
+  from { opacity: .52; transform: translateX(-50%) scaleX(.84); }
+  to { opacity: 1; transform: translateX(-50%) scaleX(1.08); }
+}
+.tl-railbar__track i {
+  background-image: linear-gradient(90deg, var(--accent), var(--red-bright), var(--accent));
+  background-size: 220% 100%;
+  animation: railFlow 5.2s linear infinite;
+}
+@keyframes railFlow {
+  from { background-position: 0 0; }
+  to { background-position: -220% 0; }
+}
+@media (min-width: 761px) {
+  .tl-stage::before { animation: tlGridDrift 28s linear infinite; }
+}
+@keyframes tlGridDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: -78px 0, -78px 0; }
+}
+
+/* ---- Dossier page --------------------------------------------------------- */
+.detail-hero__frame { position: relative; }
+.detail-hero__frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -30%;
+  left: 0;
+  width: 35%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 219, .12) 46%, rgba(255, 250, 240, .21) 50%, rgba(255, 244, 219, .12) 54%, transparent);
+  transform: translateX(-160%) skewX(-14deg);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  animation: detailSheen 12s cubic-bezier(.35, 0, .2, 1) infinite;
+}
+@keyframes detailSheen {
+  0%, 12% { transform: translateX(-160%) skewX(-14deg); opacity: 0; }
+  32% { opacity: 1; }
+  58%, 100% { transform: translateX(440%) skewX(-14deg); opacity: 0; }
+}
+.detail-hero__watermark { animation: detailWatermark 16s ease-in-out infinite alternate; }
+@keyframes detailWatermark {
+  from { transform: translate3d(-10px, -4px, 0); }
+  to { transform: translate3d(10px, 4px, 0); }
+}
+.detail-hero::before { animation: detailGrid 32s linear infinite; }
+@keyframes detailGrid {
+  from { background-position: 0 0; }
+  to { background-position: 88px 0; }
+}
+
+/* ---- About page ----------------------------------------------------------- */
+.about-hero__ghost { animation: aboutGhost 19s ease-in-out infinite alternate; }
+@keyframes aboutGhost {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-2.2%, -1.5%, 0); }
+}
+.about-hero::before { animation: aboutGrid 34s linear infinite; }
+@keyframes aboutGrid {
+  from { background-position: 0 0; }
+  to { background-position: 88px 0; }
+}
+.about-credit__seal { transition: transform .45s var(--ease-out), box-shadow .4s ease; }
+.about-credit:hover .about-credit__seal { transform: rotate(2deg) scale(1.035); box-shadow: 0 12px 24px -16px rgba(70, 36, 21, .6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient, .read-progress { display: none; }
+  .motion-reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   Round V · scenic backgrounds
+   A second, richer layer of dawn light, ridge silhouettes, celestial rings and
+   topographic paper. motion.js injects the lightweight wrappers; without JS
+   the existing gradients remain as the complete fallback.
+   ========================================================================== */
+
+/* The redrawn home scene deserves more light than the old v2 filter gave it. */
+@media (min-width: 961px) {
+  .hero__scene { filter: saturate(1.1) contrast(1.035) brightness(1.06); }
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(4, 9, 7, .72) 0%, rgba(4, 9, 7, .12) 24%, rgba(4, 9, 7, 0) 46%, rgba(4, 9, 7, .2) 68%, rgba(4, 9, 7, .88) 100%),
+      linear-gradient(90deg, rgba(4, 9, 7, .5) 0%, transparent 22%, transparent 78%, rgba(4, 9, 7, .5) 100%);
+  }
+}
+
+/* Slow, enormous rays around the horizon sun; mostly felt rather than read. */
+.hero__rays {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 238deg at 50% 50%,
+    transparent 0deg 4.5deg,
+    rgba(255, 212, 154, .06) 5deg 6.2deg,
+    transparent 6.8deg 14deg,
+    rgba(255, 212, 154, .035) 14.6deg 15.7deg,
+    transparent 16.2deg 24deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0 11%, rgba(0, 0, 0, .82) 25%, transparent 69%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0 11%, rgba(0, 0, 0, .82) 25%, transparent 69%);
+  mix-blend-mode: screen;
+  opacity: .7;
+  transform-origin: 50% 50%;
+  animation: heroRaysSpin 150s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+@keyframes heroRaysSpin { to { transform: rotate(360deg); } }
+@media (max-width: 960px) {
+  .hero__rays { display: none; }
+}
+
+/* Shared horizon scene for lineage / dossier / about / closing sections. */
+.section-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: url("../img/scene-horizon.svg") center bottom / cover no-repeat;
+  opacity: .84;
+  transform-origin: 50% 82%;
+  animation: sceneBreath 36s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.section-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 12, 9, .66) 0%, rgba(4, 12, 9, .27) 40%, transparent 72%),
+    linear-gradient(180deg, rgba(4, 12, 9, .35) 0%, transparent 28%, transparent 76%, rgba(4, 9, 7, .18) 100%);
+}
+.tl-intro > .section-scene { background-position: center 67%; opacity: .82; }
+.tl-intro > .section-scene::before { background: linear-gradient(90deg, rgba(4, 12, 9, .56) 0%, rgba(4, 12, 9, .17) 44%, transparent 72%); }
+.detail-hero > .section-scene { background-position: center 64%; opacity: .67; }
+.detail-hero > .section-scene::before { background: linear-gradient(180deg, rgba(4, 12, 9, .36) 0%, transparent 26%, transparent 78%, rgba(4, 9, 7, .12) 100%); }
+.about-hero > .section-scene { background-position: center 65%; opacity: .8; }
+.closing > .section-scene { background-position: center 82%; opacity: .64; }
+.closing::before { z-index: 1; }
+@keyframes sceneBreath {
+  from { transform: scale(1.01) translate3d(-.18%, 0, 0); }
+  to { transform: scale(1.038) translate3d(.18%, -.25%, 0); }
+}
+@media (max-width: 760px) {
+  .section-scene { opacity: .68; }
+  .detail-hero > .section-scene { opacity: .48; }
+  .closing > .section-scene { opacity: .5; }
+}
+
+/* Topographic field-map paper under archive, dossier and about content. */
+.paper-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: url("../img/contours.svg") center / cover no-repeat;
+}
+.paper-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 94% 1%, rgba(205, 151, 90, .14), transparent 48%),
+    linear-gradient(180deg, rgba(255, 253, 244, .07), transparent 34%);
+}
+.paper-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(110deg, transparent 42%, rgba(255, 248, 226, .27) 50%, transparent 58%);
+  transform: translateX(-28%);
+  animation: paperGlint 28s ease-in-out infinite alternate;
+  opacity: .7;
+  pointer-events: none;
+}
+@keyframes paperGlint {
+  from { transform: translateX(-28%); }
+  to { transform: translateX(28%); }
+}
+.paper-atmosphere__word {
+  position: absolute;
+  right: -1.6vw;
+  bottom: -5%;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(150px, 22vw, 360px);
+  line-height: .8;
+  letter-spacing: -.02em;
+  color: rgba(20, 49, 34, .04);
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  user-select: none;
+  pointer-events: none;
+}
+.detail-body .paper-atmosphere { background-position: center 30%; opacity: .88; }
+.about-body .paper-atmosphere { background-position: center 60%; opacity: .86; }
+.archive .paper-atmosphere { opacity: .9; }
+@media (max-width: 720px) {
+  .paper-atmosphere__word { font-size: 32vw; right: -8vw; }
+  .paper-atmosphere::after { opacity: .45; }
+}
+
+/* A slow radar sweep and orbit ring breathe some life into the pinned rail. */
+.tl-stage__back::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(118vh, 1080px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 286deg, color-mix(in srgb, var(--accent) 20%, transparent) 332deg, transparent 360deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 23%, #000 63%, transparent 100%);
+  mask-image: radial-gradient(circle, transparent 0 23%, #000 63%, transparent 100%);
+  opacity: .42;
+  transform: translate(-50%, -50%);
+  animation: tlRadarSpin 28s linear infinite;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@keyframes tlRadarSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.tl-stage__back::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(86vh, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 5%, transparent), inset 0 0 80px color-mix(in srgb, var(--accent) 4%, transparent);
+  opacity: .6;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .tl-stage__back::before { opacity: .28; }
+  .tl-stage__back::after { width: 78vh; opacity: .42; }
+}
